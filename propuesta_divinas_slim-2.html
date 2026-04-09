@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Plataforma World Class — Divinas Slim</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F7F4;--surface:#FFFFFF;--surface2:#F2F1EE;--border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.06);--text:#1C1C1A;--text2:#6B6A66;--text3:#9B9A96;--purple:#3C3489;--purple-bg:#EEEDFE;--purple-mid:#7F77DD;--purple-light:#CEC8F6;--teal:#0F6E56;--teal-bg:#E1F5EE;--teal-mid:#1D9E75;--amber:#854F0B;--amber-bg:#FAEEDA;--amber-mid:#BA7517;--blue:#185FA5;--blue-bg:#E6F1FB;--coral:#993C1D;--coral-bg:#FAECE7;--green:#3B6D11;--green-bg:#EAF3DE;--pink:#993356;--pink-bg:#FBEAF0;--r-sm:6px;--r-md:10px;--r-lg:14px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh;}
+.pw{max-width:900px;margin:0 auto;padding:32px 24px 80px;}
+
+/* COVER */
+.cover{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:36px 40px 32px;margin-bottom:36px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle at top right,#EEEDFE 0%,transparent 70%);pointer-events:none;}
+.cover-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;}
+.cover-date{font-size:12px;color:var(--text3);}
+.cover-title{font-family:'DM Serif Display',serif;font-size:30px;line-height:1.2;margin-bottom:6px;}
+.cover-sub{font-size:13px;color:var(--text2);}
+.cover-meta{display:flex;gap:28px;margin-top:20px;padding-top:20px;border-top:0.5px solid var(--border2);flex-wrap:wrap;}
+.cm .lbl{font-size:11px;color:var(--text3);margin-bottom:2px;}.cm .val{font-size:13px;font-weight:500;}
+
+/* BLOCK TITLES */
+.block-title{display:flex;align-items:center;gap:14px;margin-bottom:24px;margin-top:48px;}
+.block-title:first-of-type{margin-top:0;}
+.bt-line{flex:1;height:0.5px;background:var(--border);}
+.bt-text{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);white-space:nowrap;}
+.bt-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:4px;white-space:nowrap;}
+
+/* SECTIONS */
+.sec{margin-bottom:24px;}
+.sl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid var(--border2);}
+
+/* CARDS */
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:16px 20px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+
+/* METRICS */
+.metric{background:var(--surface2);border-radius:var(--r-md);padding:14px 16px;}
+.metric .lbl{font-size:11px;color:var(--text3);margin-bottom:5px;}.metric .val{font-size:20px;font-weight:500;}.metric .sub{font-size:11px;color:var(--text2);margin-top:2px;}
+
+/* BADGES */
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;letter-spacing:.02em;}
+.b-purple{background:var(--purple-bg);color:var(--purple);}.b-teal{background:var(--teal-bg);color:var(--teal);}.b-amber{background:var(--amber-bg);color:var(--amber);}.b-blue{background:var(--blue-bg);color:var(--blue);}.b-coral{background:var(--coral-bg);color:var(--coral);}.b-green{background:var(--green-bg);color:var(--green);}.b-pink{background:var(--pink-bg);color:var(--pink);}.b-gray{background:var(--surface2);color:var(--text2);}
+
+/* ROWS */
+.row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;}.row:last-child{margin-bottom:0;}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+.d-pu{background:var(--purple-mid);}.d-te{background:var(--teal-mid);}.d-am{background:var(--amber-mid);}.d-bl{background:#378ADD;}.d-pi{background:#D4537E;}.d-gr{background:#639922;}.d-co{background:#D85A30;}
+.rt{font-size:13px;line-height:1.5;}.rs{font-size:11.5px;color:var(--text2);}
+
+/* KPI ROWS */
+.kpi{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--border2);font-size:13px;}.kpi:last-child{border-bottom:none;}.kl{color:var(--text2);}.kr{font-weight:500;}
+
+/* PHASE */
+.phase{border-left:2px solid var(--border);padding-left:16px;margin-bottom:18px;}.phase:last-child{margin-bottom:0;}
+.phase .num{font-size:10px;color:var(--text3);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;}
+.phase .ttl{font-size:14px;font-weight:500;margin-bottom:3px;}.phase .sub{font-size:12px;color:var(--text2);margin-bottom:8px;}
+
+/* TOTAL BOX */
+.tbox{background:var(--purple-bg);border:0.5px solid var(--purple-light);border-radius:var(--r-lg);padding:16px 20px;}
+.trow{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:0.5px solid var(--purple-light);}.trow:last-child{border-bottom:none;}
+.tl{color:#534AB7;}.tr{font-weight:500;color:var(--purple);}
+.ttotal{display:flex;justify-content:space-between;padding-top:10px;margin-top:6px;border-top:1px solid var(--purple-light);font-size:16px;font-weight:600;color:#26215C;}
+
+/* NOTES */
+.note{font-size:11.5px;color:var(--text3);font-style:italic;margin-top:8px;line-height:1.5;}
+.nwarn{background:var(--amber-bg);border-radius:var(--r-sm);padding:8px 10px;font-size:12px;color:var(--amber);margin-top:8px;line-height:1.4;}
+.nteal{background:var(--teal-bg);border-radius:var(--r-sm);padding:8px 10px;font-size:12px;color:var(--teal);margin-top:8px;line-height:1.4;}
+.itag{font-size:11px;color:var(--teal);font-weight:600;background:var(--teal-bg);padding:2px 8px;border-radius:4px;white-space:nowrap;}
+
+/* MODULES (expandable) */
+.mod{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r-lg);margin-bottom:10px;overflow:hidden;}
+.mhdr{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;cursor:pointer;gap:12px;transition:background .12s;}
+.mhdr:hover{background:var(--surface2);}
+.mleft{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.micon{width:34px;height:34px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.mname{font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.mtagl{font-size:12px;color:var(--text2);margin-top:1px;}
+.mright{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.mprice{font-size:12px;font-weight:600;white-space:nowrap;}
+.chev{font-size:10px;color:var(--text3);transition:transform .2s;display:inline-block;}
+.mod.open .chev{transform:rotate(180deg);}
+.mbody{display:none;padding:0 18px 16px;}.mod.open .mbody{display:block;}
+.minner{border-top:0.5px solid var(--border2);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.ctitle{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.feat{display:flex;gap:7px;margin-bottom:7px;align-items:flex-start;font-size:13px;line-height:1.45;}.feat:last-child{margin-bottom:0;}
+.fdot{width:4px;height:4px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+.pbox{background:var(--surface2);border-radius:var(--r-md);padding:12px 14px;}
+.pmain{font-size:22px;font-weight:600;margin-bottom:4px;}.pdesc{font-size:12px;color:var(--text2);line-height:1.5;}
+.srow{display:flex;justify-content:space-between;align-items:center;background:var(--amber-bg);border-radius:var(--r-sm);padding:8px 12px;margin-top:10px;font-size:12px;}
+.slbl{color:var(--amber);font-weight:500;}.sval{color:var(--amber);font-weight:600;}
+.ttitle{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 6px;}
+.tier{display:flex;justify-content:space-between;font-size:12px;border-bottom:0.5px solid var(--border2);padding:4px 0;}.tier:last-child{border-bottom:none;}
+.tirl{color:var(--text2);}.tirr{font-weight:500;}
+
+/* SUMMARY */
+.summary{background:var(--purple-bg);border:0.5px solid var(--purple-light);border-radius:var(--r-lg);padding:18px 20px;margin-top:20px;}
+.sumtitle{font-size:11px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;}
+.sumrow{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:0.5px solid var(--purple-light);}.sumrow:last-child{border-bottom:none;}
+.suml{color:#534AB7;}.sumr{font-weight:500;color:var(--purple);}
+.sumtotal{display:flex;justify-content:space-between;margin-top:10px;padding-top:12px;border-top:1.5px solid var(--purple-light);font-size:15px;font-weight:700;color:#26215C;}
+
+/* MEJORAS INTRO BOX */
+.mejoras-intro{background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--purple-mid);border-radius:var(--r-md);padding:14px 18px;margin-bottom:20px;}
+.mejoras-intro p{font-size:13px;color:var(--text2);line-height:1.6;}
+.mejoras-intro strong{color:var(--text);}
+
+@media(max-width:640px){
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+  .minner{grid-template-columns:1fr;}
+  .cover{padding:24px 20px;}
+  .cover-title{font-size:22px;}
+  .pw{padding:16px 14px 60px;}
+  .mright{display:none;}
+  .bt-text{font-size:18px;}
+}
+@media print{
+  .mod{break-inside:avoid;}
+  .mbody{display:block!important;}
+  .chev{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="pw">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <span class="badge b-purple">Propuesta de implementación</span>
+    <div class="cover-date">Abril 2026</div>
+  </div>
+  <div class="cover-title">Plataforma World Class<br>Divinas Slim</div>
+  <div class="cover-sub">Email marketing · WooCommerce · 2–3 mercados · B2C · 10.000 contactos activos</div>
+  <div class="cover-meta">
+    <div class="cm"><div class="lbl">Plataforma</div><div class="val">WooCommerce + Plataforma World Class</div></div>
+    <div class="cm"><div class="lbl">Setup inicial</div><div class="val">USD $3.500 único</div></div>
+    <div class="cm"><div class="lbl">Inversión mensual Fase 1</div><div class="val">USD $1.388/mes (meses 1–4) · $1.088/mes (mes 5+)</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PROPUESTA PRINCIPAL
+════════════════════════════════════════ -->
+<div class="block-title">
+  <div class="bt-line"></div>
+  <div class="bt-text">Propuesta principal</div>
+  <div class="bt-line"></div>
+</div>
+
+<!-- DIAGNÓSTICO -->
+<div class="sec">
+  <div class="sl">Diagnóstico según brief</div>
+  <div class="g2">
+    <div class="card">
+      <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:12px;">Objetivos identificados</div>
+      <div class="row"><div class="dot d-pu"></div><div><div class="rt">Mantener conexión y engagement con la comunidad</div></div></div>
+      <div class="row"><div class="dot d-pu"></div><div><div class="rt">Comunicar beneficios de producto sin tono agresivo de venta</div></div></div>
+      <div class="row"><div class="dot d-pu"></div><div><div class="rt">Campañas promocionales por fechas clave</div><div class="rs">Black Friday, Cyber Monday, Semi Anual Sale, lanzamientos</div></div></div>
+      <div class="row"><div class="dot d-pu"></div><div><div class="rt">Recuperar carritos abandonados automáticamente</div></div></div>
+      <div class="row"><div class="dot d-pu"></div><div><div class="rt">Aumentar suscripciones e ingresos orgánicos</div></div></div>
+      <div class="row"><div class="dot d-pu"></div><div><div class="rt">Segmentar por país y personalizar por historial de compra</div></div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:12px;">Necesidades técnicas detectadas</div>
+      <div class="row"><div class="dot d-te"></div><div><div class="rt">Integración WooCommerce con plataforma</div><div class="rs">Active on site · Placed order · Ordered product · Fulfilled order · Started checkout · Viewed product · Cancelled order</div></div></div>
+      <div class="row"><div class="dot d-te"></div><div><div class="rt">Workflows de automatización activos</div><div class="rs">Bienvenida, carrito abandonado, post-compra, reactivación</div></div></div>
+      <div class="row"><div class="dot d-te"></div><div><div class="rt">Segmentación avanzada por mercado</div><div class="rs">Listas separadas por país, comportamiento y etapa del cliente</div></div></div>
+      <div class="row"><div class="dot d-te"></div><div><div class="rt">Formularios de captación configurados</div><div class="rs">Popup, footer y landing de suscripción</div></div></div>
+      <div class="row"><div class="dot d-te"></div><div><div class="rt">Reporting y KPIs configurados</div><div class="rs">Apertura, clics, ingresos atribuidos y conversiones</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PARÁMETROS -->
+<div class="sec">
+  <div class="sl">Parámetros del proyecto</div>
+  <div class="g4">
+    <div class="metric"><div class="lbl">Contactos activos</div><div class="val">10K</div><div class="sub">base total</div></div>
+    <div class="metric"><div class="lbl">Envíos mensuales</div><div class="val">5–7</div><div class="sub">por mercado</div></div>
+    <div class="metric"><div class="lbl">Mercados</div><div class="val">2–3</div><div class="sub">segmentados</div></div>
+    <div class="metric"><div class="lbl">Plataforma ecom</div><div class="val" style="font-size:14px;padding-top:4px;">WooCommerce</div><div class="sub">integración nativa</div></div>
+  </div>
+</div>
+
+<!-- SERVICIO -->
+<div class="sec">
+  <div class="sl">Nuestro servicio — alcance</div>
+  <div class="g2">
+    <div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Setup inicial — pago único</div>
+      <div class="card">
+        <div style="margin-bottom:14px;"><span class="badge b-amber">Implementación</span></div>
+        <div class="row"><div class="dot d-am"></div><div><div class="rt">Integración WooCommerce</div><div class="rs">Plugin nativo sin código · sync en tiempo real de pedidos, productos, clientes y comportamiento en sitio</div></div></div>
+        <div class="row"><div class="dot d-am"></div><div><div class="rt">Configuración de cuenta y listas</div><div class="rs">Segmentos por país y mercado, suppressions iniciales</div></div></div>
+        <div class="row"><div class="dot d-am"></div><div><div class="rt">Workflows esenciales — 5 flujos</div><div class="rs">Bienvenida · Carrito abandonado · Post-compra · Browse abandonment · Reactivación</div></div></div>
+        <div class="row"><div class="dot d-am"></div><div><div class="rt">Formularios de captación</div><div class="rs">Popup, footer y landing</div></div></div>
+        <div class="row"><div class="dot d-am"></div><div><div class="rt">Configuración de KPIs y dashboard</div></div></div>
+        <div class="row"><div class="dot d-am"></div><div><div class="rt">Sesión de entrega y documentación técnica</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Mantenimiento mensual — módulo Email</div>
+      <div class="card">
+        <div style="margin-bottom:14px;"><span class="badge b-teal">Retainer</span></div>
+        <div class="row"><div class="dot d-te"></div><div><div class="rt">Mantenimiento de workflows y automations</div><div class="rs">Ajustes, correcciones y mejoras de los flujos activos</div></div></div>
+        <div class="row"><div class="dot d-te"></div><div><div class="rt">Gestión de integración WooCommerce</div><div class="rs">Control de errores y actualizaciones del conector</div></div></div>
+        <div class="row"><div class="dot d-te"></div><div><div class="rt">Gestión de segmentos y listas</div><div class="rs">Actualización por mercado y limpieza de base</div></div></div>
+        <div class="row"><div class="dot d-te"></div><div><div class="rt">Gestión de formularios y captación</div><div class="rs">Ajuste de popups y landing según campañas</div></div></div>
+        <div class="row"><div class="dot d-te"></div><div><div class="rt">Reporte mensual de performance</div><div class="rs">Apertura, clics, ingresos, bajas y recomendaciones</div></div></div>
+        <div class="row"><div class="dot d-te"></div><div><div class="rt">Soporte técnico de plataforma</div></div></div>
+      </div>
+      <p class="note">El servicio <strong>no incluye</strong> diseño de piezas ni producción de contenido — esas tareas quedan en el equipo creativo de Divinas. Tampoco incluye el envío y gestión de campañas. La activación de módulos adicionales requiere un setup independiente de USD $500. El mantenimiento de cada módulo se cotiza por separado.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO EMAIL -->
+<div class="sec">
+  <div class="sl">Módulo incluido — Email Marketing</div>
+  <div class="mod open" id="a1">
+    <div class="mhdr" onclick="tog('a1')">
+      <div class="mleft">
+        <div class="micon" style="background:var(--purple-bg);color:var(--purple);">✉</div>
+        <div>
+          <div class="mname">Email Marketing <span class="badge b-purple">Incluido en setup</span></div>
+          <div class="mtagl">Automatización completa de email para ecommerce B2C</div>
+        </div>
+      </div>
+      <div class="mright"><div class="mprice">USD $188/mes</div><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Hasta 100.000 envíos de email por mes (10× el número de perfiles activos del plan)</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Editor drag-and-drop disponible para el equipo de Divinas (diseño de piezas y envío de campañas no incluidos en nuestro servicio)</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Flujos de automatización: bienvenida, carrito abandonado, post-compra, winback, browse abandonment</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Segmentación avanzada por comportamiento, historial de compra y país</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Personalización dinámica: nombre, productos comprados y recomendaciones por IA</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>A/B testing de asuntos, contenido y horarios de envío</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Formularios web: popups, banners y landing pages de suscripción</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Predicción del mejor horario de envío por segmento con IA</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Generación de asuntos y contenido con IA generativa</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Dashboard integrado: apertura, clics, ingresos atribuidos y bajas</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Integración WooCommerce nativa — plugin oficial sin código, sync en tiempo real</div></div>
+        <div style="margin:6px 0 10px 11px;background:var(--surface2);border-radius:var(--r-md);padding:10px 14px;">
+          <div style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">Eventos y datos que sincroniza</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;">
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Active on site</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Placed order</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Ordered product</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Fulfilled order</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Started checkout</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Viewed product</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Cancelled order</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Refunded order</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Checkout opt-in SMS</div>
+            <div style="display:flex;gap:6px;align-items:center;font-size:12px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;display:inline-block;"></span>Perfiles de clientes</div>
+          </div>
+        </div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>+350 integraciones prediseñadas: CRM, ads, fidelización, envíos, POS</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Sincronización con Meta Ads y Google para audiencias y retargeting</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Gestión de consentimiento, supresiones y cumplimiento GDPR</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Marketing Agent IA incluido: estrategia, flujos y copy automático sin costo adicional</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain">USD $188/mes</div><div class="pdesc">Para 6.501–10.000 perfiles activos</div></div>
+        <div class="ttitle">Escala si crece la base</div>
+        <div class="tier"><span class="tirl">251–500 perfiles</span><span class="tirr">$25/mes</span></div>
+        <div class="tier"><span class="tirl">501–1.000 perfiles</span><span class="tirr">$38/mes</span></div>
+        <div class="tier"><span class="tirl">1.001–2.500 perfiles</span><span class="tirr">$56–$94/mes</span></div>
+        <div class="tier"><span class="tirl">2.501–5.000 perfiles</span><span class="tirr">$125/mes</span></div>
+        <div class="tier"><span class="tirl"><strong>6.501–10.000 perfiles</strong></span><span class="tirr"><strong>$188/mes ← hoy</strong></span></div>
+        <div class="tier"><span class="tirl">10.001–15.000 perfiles</span><span class="tirr">$219/mes</span></div>
+        <div class="tier"><span class="tirl">15.001–20.000 perfiles</span><span class="tirr">$288/mes</span></div>
+        <div class="tier"><span class="tirl">20.001–25.000 perfiles</span><span class="tirr">$375/mes</span></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">Incluido en USD $3.500</span></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- PLAN DE IMPLEMENTACIÓN -->
+<div class="sec">
+  <div class="sl">Plan de implementación</div>
+  <div class="card">
+    <div class="phase">
+      <div class="num">Semana 1–2</div><div class="ttl">Setup técnico y conectores</div>
+      <div class="sub">Integración WooCommerce · Configuración de cuenta · DNS y dominio de envío · Migración de lista</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="badge b-amber">WooCommerce sync</span><span class="badge b-amber">DNS dominio</span><span class="badge b-amber">Lista e histórico</span></div>
+    </div>
+    <div class="phase">
+      <div class="num">Semana 2–3</div><div class="ttl">Segmentación y estructura de datos</div>
+      <div class="sub">Segmentos por mercado · Propiedades personalizadas · Suppressions · Formularios base</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="badge b-purple">Segmentos x país</span><span class="badge b-purple">Custom properties</span><span class="badge b-purple">Formularios</span></div>
+    </div>
+    <div class="phase">
+      <div class="num">Semana 3–4</div><div class="ttl">Workflows y automations</div>
+      <div class="sub">Construcción y QA de 5 flujos · Pruebas de compra · Testing por dispositivo y mercado</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="badge b-teal">Bienvenida</span><span class="badge b-teal">Carrito abandonado</span><span class="badge b-teal">Post-compra</span><span class="badge b-teal">Winback</span></div>
+    </div>
+    <div class="phase" style="margin-bottom:0;border-left-color:var(--teal);">
+      <div class="num">Mes 2 en adelante</div><div class="ttl">Operación y mantenimiento mensual</div>
+      <div class="sub">Soporte técnico · Reportes · Optimización de flujos · Gestión de segmentos</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="badge b-teal">Mantenimiento</span><span class="badge b-teal">Reportes</span><span class="badge b-teal">Optimización</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKFLOWS -->
+<div class="sec">
+  <div class="sl">Biblioteca de workflows disponibles</div>
+  <div class="g3">
+    <div class="card">
+      <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:10px;">Adquisición y captación</div>
+      <div class="row"><div class="dot d-pu"></div><div class="rt">Serie de bienvenida (2–4 emails)</div></div>
+      <div class="row"><div class="dot d-pu"></div><div class="rt">Primer descuento de activación</div></div>
+      <div class="row"><div class="dot d-pu"></div><div class="rt">Invitación a grupo Facebook / WhatsApp</div></div>
+      <div class="row"><div class="dot d-pu"></div><div class="rt">Double opt-in de confirmación</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:10px;">Conversión y recuperación</div>
+      <div class="row"><div class="dot d-te"></div><div class="rt">Carrito abandonado (email + WhatsApp)</div></div>
+      <div class="row"><div class="dot d-te"></div><div class="rt">Browse abandonment (visitó sin comprar)</div></div>
+      <div class="row"><div class="dot d-te"></div><div class="rt">Precio bajó en producto visto</div></div>
+      <div class="row"><div class="dot d-te"></div><div class="rt">Back in stock</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:10px;">Fidelización y reactivación</div>
+      <div class="row"><div class="dot d-am"></div><div class="rt">Post-compra: tips de uso y seguimiento</div></div>
+      <div class="row"><div class="dot d-am"></div><div class="rt">Solicitud de reseña post-entrega</div></div>
+      <div class="row"><div class="dot d-am"></div><div class="rt">Winback de clientes inactivos (90/180 días)</div></div>
+      <div class="row"><div class="dot d-am"></div><div class="rt">Cumpleaños y aniversario de primera compra</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- KPIs -->
+<div class="sec">
+  <div class="sl">KPIs de seguimiento</div>
+  <div class="card">
+    <div class="g3" style="gap:16px;">
+      <div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:8px;">Métricas primarias</div>
+        <div class="row"><div class="dot d-pu"></div><div class="rt">Tasa de apertura por campaña y mercado</div></div>
+        <div class="row"><div class="dot d-pu"></div><div class="rt">Tasa de clics e ingresos atribuidos</div></div>
+        <div class="row"><div class="dot d-pu"></div><div class="rt">Conversiones y tasa de bajas</div></div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:8px;">Métricas de flows</div>
+        <div class="row"><div class="dot d-te"></div><div class="rt">Carritos recuperados vs. abandonados</div></div>
+        <div class="row"><div class="dot d-te"></div><div class="rt">Revenue generado por automatización</div></div>
+        <div class="row"><div class="dot d-te"></div><div class="rt">Tasa de reactivación de clientes dormidos</div></div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:8px;">Reporting</div>
+        <div class="row"><div class="dot d-am"></div><div class="rt">Reporte quincenal por mercado</div></div>
+        <div class="row"><div class="dot d-am"></div><div class="rt">Optimización de timing y frecuencia mensual</div></div>
+        <div class="row"><div class="dot d-am"></div><div class="rt">Dashboard disponible para el equipo en todo momento</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVERSIÓN -->
+<div class="sec">
+  <div class="sl">Inversión</div>
+  <div class="g2">
+    <div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Setup inicial — pago único</div>
+      <div class="card">
+        <div class="kpi"><span class="kl">Implementación Email Marketing</span><span class="kr">USD $3.500</span></div>
+        <p class="note">Incluye todo el alcance de setup descripto arriba. Se factura al inicio del proyecto.</p>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Costo mensual recurrente — Fase 1</div>
+      <div class="tbox">
+        <div class="trow"><span class="tl">Plataforma World Class (10K contactos)</span><span class="tr">USD $188/mes</span></div>
+        <div class="trow"><span class="tl">Retainer mantenimiento — meses 1 a 4</span><span class="tr">USD $1.200/mes</span></div>
+        <div class="trow"><span class="tl">Retainer mantenimiento — mes 5 en adelante</span><span class="tr">USD $900/mes</span></div>
+        <div class="ttotal"><span>Total meses 1–4</span><span>USD $1.388/mes</span></div>
+      </div>
+      <p class="note">La plataforma se factura directamente al cliente. El retainer aplica USD $1.200/mes los primeros 4 meses y USD $900/mes a partir del mes 5. Total mes 5+: USD $1.088/mes. Precios en USD.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     ANEXO — MEJORAS Y MÓDULOS ADICIONALES
+════════════════════════════════════════ -->
+<div class="block-title">
+  <div class="bt-line"></div>
+  <div class="bt-text">Anexo — Mejoras y módulos adicionales</div>
+  <div class="bt-line"></div>
+</div>
+
+<div class="mejoras-intro">
+  <p>Los módulos a continuación son <strong>mejoras activables</strong> sobre la implementación base. Cada uno se activa de forma independiente según las prioridades y el roadmap de Divinas. Cada módulo requiere un <strong>setup de implementación de USD $500</strong> (pago único) más el costo mensual de plataforma correspondiente. El mantenimiento de cada módulo se cotiza por separado al activarlo.</p>
+</div>
+
+<!-- CANALES ADICIONALES -->
+<div class="sec">
+  <div class="sl">Canales de comunicación adicionales</div>
+
+  <!-- SMS -->
+  <div class="mod" id="a2">
+    <div class="mhdr" onclick="tog('a2')">
+      <div class="mleft"><div class="micon" style="background:var(--amber-bg);color:var(--amber);">📱</div>
+        <div><div class="mname">SMS / MMS <span class="badge b-amber">Fase 2</span></div><div class="mtagl">Mensajería móvil integrada al plan de email</div></div>
+      </div>
+      <div class="mright"><div class="mprice">+USD ~$75/mes</div><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>SMS de marketing: ofertas, lanzamientos, alertas de stock y promociones flash</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>MMS con imágenes y contenido rico donde esté disponible</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Flujos automatizados de recuperación de carrito por SMS</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Captación de suscriptores SMS via formularios web</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Segmentación conjunta email + SMS en el mismo flujo</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Créditos de mensajería compartidos con WhatsApp</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Tarifas de operadoras incluidas en el precio sin costos ocultos</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Mensajes transaccionales: confirmaciones y actualizaciones de pedido</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain">+USD ~$75/mes</div><div class="pdesc">Sobre el plan Email. Incluye 1.250 créditos base por mes.</div></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">USD $500 único</span></div>
+        <div class="nwarn" style="margin-top:10px;"><strong>Nota:</strong> SMS no disponible para Argentina. Para España, EE.UU. y UK sí aplica. Precio por crédito varía: España 5 cr/SMS · EE.UU. 1 cr/SMS · UK 5 cr/SMS.</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="mod" id="a3">
+    <div class="mhdr" onclick="tog('a3')">
+      <div class="mleft"><div class="micon" style="background:var(--teal-bg);color:var(--teal);">💬</div>
+        <div><div class="mname">WhatsApp Marketing <span class="badge b-teal">Fase 2</span></div><div class="mtagl">Mensajería conversacional en el canal preferido del cliente</div></div>
+      </div>
+      <div class="mright"><div class="mprice">Créditos compartidos SMS</div><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Mensajes de marketing: promociones, lanzamientos y ofertas especiales</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Mensajes transaccionales: confirmaciones de pedido y estado de envío</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Flujos automatizados de carrito abandonado via WhatsApp</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Conversaciones bidireccionales registradas en el perfil del cliente</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Mensajes gratuitos dentro de ventana de 24h cuando el cliente inicia la conversación</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Segmentación y personalización igual que en email</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Integración con Customer Agent IA para atención automática</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Invitación a grupos de soporte y comunidad Divinas</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--teal-mid);"></div><div>Reportes de entrega, lectura y conversión por mensaje</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain">Créditos compartidos</div><div class="pdesc">Se consume del pool de créditos del plan Email+SMS. El precio por mensaje varía según tipo y país, definido por Meta.</div></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">USD $500 único</span></div>
+        <div class="nwarn" style="margin-top:10px;">Meta pausó mensajes de marketing de WhatsApp para números de EE.UU. Los mensajes transaccionales y de atención al cliente siguen activos en todos los mercados.</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- RCS -->
+  <div class="mod" id="a4">
+    <div class="mhdr" onclick="tog('a4')">
+      <div class="mleft"><div class="micon" style="background:var(--coral-bg);color:var(--coral);">📡</div>
+        <div><div class="mname">RCS Marketing <span class="badge b-coral">Fase 3</span></div><div class="mtagl">SMS enriquecido con imágenes, botones y carruseles de producto</div></div>
+      </div>
+      <div class="mright"><div class="mprice">Consultar</div><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:#D85A30;"></div><div>Mensajes con imágenes, videos y botones de acción en la app nativa de mensajes del celular</div></div>
+        <div class="feat"><div class="fdot" style="background:#D85A30;"></div><div>Carruseles de productos con precio, imagen y botón de compra directa</div></div>
+        <div class="feat"><div class="fdot" style="background:#D85A30;"></div><div>Verificación de marca: nombre e ícono de Divinas visible en el chat</div></div>
+        <div class="feat"><div class="fdot" style="background:#D85A30;"></div><div>Flujos de recuperación de carrito más visuales que SMS plano</div></div>
+        <div class="feat"><div class="fdot" style="background:#D85A30;"></div><div>Fallback automático a SMS si el dispositivo no soporta RCS</div></div>
+        <div class="feat"><div class="fdot" style="background:#D85A30;"></div><div>Mayor tasa de apertura vs SMS tradicional por la riqueza visual</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain">Consultar</div><div class="pdesc">Se activa sobre el plan Email+SMS existente. Cotización según mercado y volumen.</div></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">USD $500 único</span></div>
+        <p class="note" style="margin-top:10px;">Disponibilidad varía por país y operadora. Revisar mercados de Divinas antes de activar.</p>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- PUSH -->
+  <div class="mod" id="a5">
+    <div class="mhdr" onclick="tog('a5')">
+      <div class="mleft"><div class="micon" style="background:var(--blue-bg);color:var(--blue);">🔔</div>
+        <div><div class="mname">Push Notifications <span class="badge b-teal">Incluido en plataforma</span></div><div class="mtagl">Notificaciones push si Divinas tiene app móvil propia</div></div>
+      </div>
+      <div class="mright"><span class="itag">Sin costo de plataforma</span><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Notificaciones push a suscriptores de la app de Divinas</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Alertas de nuevos productos, descuentos exclusivos y promociones flash</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Recordatorios de carrito abandonado directamente desde la app</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Mensajes de bienvenida al instalar la app</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Segmentación por comportamiento en app y preferencias del usuario</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Integración en flujos omnicanal con email y SMS</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Estadísticas de entrega, apertura y conversión por push</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain" style="color:var(--teal);">Sin costo adicional</div><div class="pdesc">Incluido en el plan email. Requiere app móvil propia de Divinas con SDK integrado.</div></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">USD $500 único</span></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- IA -->
+<div class="sec">
+  <div class="sl">Inteligencia artificial</div>
+
+  <div class="mod" id="a6">
+    <div class="mhdr" onclick="tog('a6')">
+      <div class="mleft"><div class="micon" style="background:var(--purple-bg);color:var(--purple);font-size:18px;">✦</div>
+        <div><div class="mname">Customer Agent IA <span class="badge b-purple">Fase 2</span></div><div class="mtagl">Asistente IA de atención al cliente 24/7 — compatible con WooCommerce</div></div>
+      </div>
+      <div class="mright"><div class="mprice">USD $175/mes</div><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer con WooCommerce</div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Atención al cliente 24/7 en chat web, SMS, RCS y email</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Responde preguntas frecuentes al instante entrenado con FAQs, políticas y páginas de Divinas</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Recuperación de carrito abandonado: contacta al cliente por el canal activo en el momento justo</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Transferencia a agente humano con historial completo cuando la conversación lo requiere</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Entrenamiento con documentos PDF, FAQs propias, URLs y páginas del sitio de Divinas</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Modo preview para testear respuestas antes del go-live</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Cada interacción enriquece el perfil del cliente para futuras conversaciones más precisas</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Disponible en chat web, SMS y RCS — WhatsApp próximamente</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain">USD $175/mes</div><div class="pdesc">Para WooCommerce: atención 24/7, recuperación de carritos y FAQs. Incluye paquete base de conversaciones. $0,88 por conversación adicional.</div></div>
+        <div class="ttitle">Escala por conversaciones/mes</div>
+        <div class="tier"><span class="tirl">75 conversaciones</span><span class="tirr">$175/mes</span></div>
+        <div class="tier"><span class="tirl">200 conversaciones</span><span class="tirr">~$250/mes</span></div>
+        <div class="tier"><span class="tirl">500 conversaciones</span><span class="tirr">~$438/mes</span></div>
+        <div class="tier"><span class="tirl">1.000 conversaciones</span><span class="tirr">~$875/mes</span></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">USD $500 único</span></div>
+        <div class="nteal" style="margin-top:10px;">La plataforma resuelve hasta el 65% de las consultas sin intervención humana — reduce la carga del equipo de atención de Divinas.</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="mod" id="a7">
+    <div class="mhdr" onclick="tog('a7')">
+      <div class="mleft"><div class="micon" style="background:var(--purple-bg);color:var(--purple);font-size:18px;">⚡</div>
+        <div><div class="mname">Marketing Agent IA <span class="badge b-teal">Incluido en plataforma</span></div><div class="mtagl">IA que crea estrategias, flujos y contenido automáticamente</div></div>
+      </div>
+      <div class="mright"><span class="itag">Sin costo adicional</span><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Genera estrategias de email y flujos automáticos basados en datos reales de la tienda</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Crea asuntos de email, copy de cuerpo y llamados a la acción optimizados</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Propone los segmentos más relevantes para cada campaña</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Genera variantes para A/B testing automáticamente</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Predice el mejor horario de envío por audiencia y mercado</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Métricas de referencia comparadas con benchmarks del sector wellness</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Recomendaciones de productos individuales por IA en cada email</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--purple-mid);"></div><div>Detecta oportunidades de crecimiento de audiencia automáticamente</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain" style="color:var(--teal);">Sin costo adicional</div><div class="pdesc">Incluido en cualquier plan email pago. IA generativa, predictiva y marketing agent sin costo extra.</div></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ATENCIÓN AL CLIENTE -->
+<div class="sec">
+  <div class="sl">Atención al cliente y experiencia post-compra</div>
+
+  <div class="mod" id="a9">
+    <div class="mhdr" onclick="tog('a9')">
+      <div class="mleft"><div class="micon" style="background:var(--blue-bg);color:var(--blue);">🎧</div>
+        <div><div class="mname">Helpdesk <span class="badge b-blue">Fase 3</span></div><div class="mtagl">Mesa de soporte unificada — compatible con WooCommerce</div></div>
+      </div>
+      <div class="mright"><div class="mprice">USD $231/mes</div><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Bandeja unificada: tickets de WhatsApp, email, chat web y SMS en un solo lugar</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>El agente ve historial completo del cliente antes de responder: compras, emails, conversaciones previas</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Etiquetado de tickets con IA: categoriza y prioriza automáticamente según urgencia e intención</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Derivación por habilidades: asigna cada ticket al agente más adecuado del equipo</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Recibe conversaciones del Customer Agent IA con historial completo ya transferido</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>El agente puede ofrecer descuentos o activar flujos de marketing desde el ticket</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Activar o pausar campañas directamente desde un ticket de soporte</div></div>
+        <div class="feat"><div class="fdot" style="background:#378ADD;"></div><div>Métricas de tiempo de respuesta, satisfacción y resolución del equipo</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain">USD $231/mes</div><div class="pdesc">Escala según volumen de tickets mensuales.</div></div>
+        <div class="ttitle">Escala por tickets/mes</div>
+        <div class="tier"><span class="tirl">50 tickets</span><span class="tirr">$231/mes</span></div>
+        <div class="tier"><span class="tirl">100 tickets</span><span class="tirr">~$275/mes</span></div>
+        <div class="tier"><span class="tirl">300 tickets</span><span class="tirr">~$400/mes</span></div>
+        <div class="tier"><span class="tirl">1.000 tickets</span><span class="tirr">~$650/mes</span></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">USD $500 único</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="mod" id="a10">
+    <div class="mhdr" onclick="tog('a10')">
+      <div class="mleft"><div class="micon" style="background:var(--green-bg);color:var(--green);">⭐</div>
+        <div><div class="mname">Reviews — Reseñas de producto <span class="badge b-green">Fase 2</span></div><div class="mtagl">Recopilación automática de testimonios reales integrados en campañas</div></div>
+      </div>
+      <div class="mright"><div class="mprice">USD $31/mes</div><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:#639922;"></div><div>Solicitud automática de reseña post-compra via email o SMS en el momento óptimo</div></div>
+        <div class="feat"><div class="fdot" style="background:#639922;"></div><div>Recopilación y visualización de reseñas con recursos de marca de Divinas</div></div>
+        <div class="feat"><div class="fdot" style="background:#639922;"></div><div>Inserción de testimonios reales en campañas de email para aumentar conversión</div></div>
+        <div class="feat"><div class="fdot" style="background:#639922;"></div><div>Segmentar clientes de 5 estrellas para campañas de embajadores y referidos</div></div>
+        <div class="feat"><div class="fdot" style="background:#639922;"></div><div>Segmentar clientes insatisfechos para accionar soporte proactivo</div></div>
+        <div class="feat"><div class="fdot" style="background:#639922;"></div><div>Automatización de respuestas a reseñas positivas y negativas</div></div>
+        <div class="feat"><div class="fdot" style="background:#639922;"></div><div>Datos de reseñas integrados al perfil del cliente para personalizar futuras recomendaciones</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain">USD $31/mes</div><div class="pdesc">Precio base. Escala según pedidos mensuales.</div></div>
+        <div class="ttitle">Escala por pedidos/mes</div>
+        <div class="tier"><span class="tirl">50–250 pedidos</span><span class="tirr">$31/mes</span></div>
+        <div class="tier"><span class="tirl">1.000 pedidos</span><span class="tirr">$56/mes</span></div>
+        <div class="tier"><span class="tirl">2.000 pedidos</span><span class="tirr">$94/mes</span></div>
+        <div class="tier"><span class="tirl">10.000 pedidos</span><span class="tirr">$219/mes</span></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">USD $500 único</span></div>
+        <div class="nteal" style="margin-top:10px;">Clave para Divinas: el brief pide "testimonios reales que lleven directo a la compra". Este módulo lo automatiza completamente.</div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ANALYTICS -->
+<div class="sec">
+  <div class="sl">Analítica avanzada</div>
+  <div class="mod" id="a11">
+    <div class="mhdr" onclick="tog('a11')">
+      <div class="mleft"><div class="micon" style="background:var(--amber-bg);color:var(--amber);">📊</div>
+        <div><div class="mname">Marketing Analytics <span class="badge b-amber">Fase 3</span></div><div class="mtagl">Insights avanzados de comportamiento de compra y atribución de ingresos</div></div>
+      </div>
+      <div class="mright"><div class="mprice">USD $125/mes</div><span class="chev">▼</span></div>
+    </div>
+    <div class="mbody"><div class="minner">
+      <div>
+        <div class="ctitle">Qué se puede hacer</div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Segmentación basada en comportamiento de compra histórico de los clientes</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Análisis de cross-sell y up-sell: qué productos se compran juntos con más frecuencia</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Insights de catálogo: qué productos tienen mayor tasa de recompra y cuáles se abandonan</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Informes de tendencias: comparación de períodos y evolución de ingresos por canal</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Análisis de impacto: qué emails y flujos generaron más ingresos reales</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Predicción de valor de vida del cliente (CLV) y probabilidad de recompra</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Dashboards personalizados para el equipo de Divinas</div></div>
+        <div class="feat"><div class="fdot" style="background:var(--amber-mid);"></div><div>Benchmarks comparados contra marcas de wellness y ecommerce similares</div></div>
+      </div>
+      <div>
+        <div class="ctitle">Costos</div>
+        <div class="pbox"><div class="pmain">USD $125/mes</div><div class="pdesc">Aplica sobre el plan email base. Incluye histórico completo de datos sin límite de antigüedad.</div></div>
+        <div class="srow"><span class="slbl">Setup de implementación</span><span class="sval">USD $500 único</span></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- RESUMEN -->
+<div class="summary">
+  <div class="sumtitle">Resumen de costos — todos los módulos</div>
+  <div class="sumrow"><span class="suml">✓ Email Marketing (10K contactos) — Fase 1</span><span class="sumr">USD $188/mes · setup incluido en $3.500</span></div>
+  <div class="sumrow"><span class="suml">✓ Marketing Agent IA — incluido en plataforma</span><span class="sumr">$0</span></div>
+  <div class="sumrow"><span class="suml">✓ Push Notifications — incluido en plataforma</span><span class="sumr">$0 · setup $500</span></div>
+  <div class="sumrow" style="opacity:.75;"><span class="suml">○ SMS / MMS — Fase 2</span><span class="sumr">+USD ~$75/mes · setup $500</span></div>
+  <div class="sumrow" style="opacity:.75;"><span class="suml">○ WhatsApp Marketing — Fase 2</span><span class="sumr">Créditos compartidos · setup $500</span></div>
+  <div class="sumrow" style="opacity:.75;"><span class="suml">○ Customer Agent IA — Fase 2</span><span class="sumr">+USD $175/mes · setup $500</span></div>
+  <div class="sumrow" style="opacity:.75;"><span class="suml">○ Reviews — Fase 2</span><span class="sumr">+USD $31/mes · setup $500</span></div>
+  <div class="sumrow" style="opacity:.75;"><span class="suml">○ Helpdesk — Fase 3</span><span class="sumr">+USD $231/mes · setup $500</span></div>
+  <div class="sumrow" style="opacity:.75;"><span class="suml">○ RCS Marketing — Fase 3</span><span class="sumr">Consultar · setup $500</span></div>
+  <div class="sumrow" style="opacity:.75;"><span class="suml">○ Marketing Analytics — Fase 3</span><span class="sumr">+USD $125/mes · setup $500</span></div>
+  <div class="sumtotal"><span>Potencial total plataforma — todas las fases activas</span><span>USD ~$825/mes</span></div>
+</div>
+
+</div><!-- /pw -->
+<script>
+function tog(id){document.getElementById(id).classList.toggle('open');}
+</script>
+</body>
+</html>
